@@ -520,17 +520,27 @@ $("#appLockBtn").addEventListener("click", openAppLockSettings);
 /* ---------- Rendering ---------- */
 function render() {
   if (!unlocked || !state.data) return;
+  // The countdown timer re-renders every minute. Without this, a milestone
+  // Duy just tapped open on Overview would fold itself shut under him.
+  const open = new Set($$("details[data-key][open]").map((el) => el.dataset.key));
   const pages = renderAll(state.data);
   for (const [key, html] of Object.entries(pages)) $(`[data-page="${key}"]`).innerHTML = html;
+  if (open.size) $$("details[data-key]").forEach((el) => { el.open = open.has(el.dataset.key); });
 }
-function switchTab(tab) {
+function switchTab(tab, anchor = "") {
   if (!TITLES[tab]) tab = "home";
   activeTab = tab;
   $$(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.tab === tab));
   $$(".tab-page").forEach((p) => { p.hidden = p.dataset.page !== tab; });
   $("#pageTitle").textContent = TITLES[tab][0];
   $("#pageSub").textContent = TITLES[tab][1];
-  window.scrollTo({ top: 0 });
+  // Overview's jump buttons name a section, so land on that section rather
+  // than the top of a long tab. The id has to live in the tab we just opened;
+  // a stale anchor (the data changed underneath) falls back to the top.
+  const page = $(`[data-page="${tab}"]`);
+  const target = anchor ? document.getElementById(anchor) : null;
+  if (target && page && page.contains(target)) target.scrollIntoView({ block: "start" });
+  else window.scrollTo({ top: 0 });
 }
 function showDataUnavailable() {
   // Trip data is updated by Muse through the backend service account, and
@@ -554,7 +564,7 @@ function showDataUnavailable() {
 /* ---------- Actions ---------- */
 document.addEventListener("click", async (e) => {
   const goto = e.target.closest("[data-goto]");
-  if (goto) { switchTab(goto.dataset.goto); return; }
+  if (goto) { switchTab(goto.dataset.goto, goto.dataset.anchor || ""); return; }
   const nav = e.target.closest(".nav-btn");
   if (nav) { switchTab(nav.dataset.tab); return; }
   const copy = e.target.closest("[data-copy]");
