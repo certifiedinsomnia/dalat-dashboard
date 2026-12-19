@@ -138,12 +138,26 @@ textarea{min-height:72px;resize:vertical}
 .trip-hero{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:16px}
 .trip-hero .note{font-size:12.5px;color:var(--muted)}
 .countdown{font-size:24px;color:var(--brand);font-weight:750;letter-spacing:-.02em;line-height:1.15;margin:4px 0 3px}
-.shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.shortcut{appearance:none;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  border-radius:var(--radius);padding:14px;cursor:pointer;min-height:60px}
-.shortcut:hover{border-color:var(--brand)}
-.shortcut b{display:block;font-size:14px;font-weight:650;color:var(--brand)}
-.shortcut span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+/* Home folds: a title row you can tap open, so notes and later milestones
+   stay reachable without making Overview repeat the tabs at full length.
+   Native <details>, because the CSP allows no inline handlers or styles. */
+.fold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:38px;text-align:left}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"›";flex:none;margin-left:auto;color:var(--brand);font-size:18px;font-weight:600;line-height:1;transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(90deg)}
+.fold>summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.fold-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fold-title{font-size:14px;font-weight:650;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.fold-body{margin-top:6px}
+.fold-list>.milestone:first-of-type{border-top:0;padding-top:2px;margin-top:2px}
+.fold-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.fold-static{display:flex;align-items:center;gap:10px;min-height:38px}
+.hero-fold{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.hero-fold>summary{min-height:32px}
+.grow{flex:1 1 auto;min-width:0}
+/* Jump buttons land a section head under the sticky topbar, not behind it.
+   The safe-area term covers the Home Screen app, where the topbar grows. */
+.tab-page [id]{scroll-margin-top:calc(82px + env(safe-area-inset-top))}
 .kv{display:flex;flex-direction:column;gap:6px}
 .kv p{font-size:14px}
 .kv b{font-weight:700}
@@ -175,15 +189,16 @@ textarea.import-box{min-height:140px;font-size:16px}
 .milestone{border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
 .milestone:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .milestone .when{font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--brand)}
-.milestone.is-done h3{color:var(--muted);text-decoration:line-through}
+.milestone.is-done h3,.milestone.is-done .fold-title{color:var(--muted);text-decoration:line-through}
 .field-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .field-list li{font-size:12.5px;color:var(--muted);padding-left:16px;position:relative}
 .field-list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:1.5px;background:var(--line)}
 .check-list li.is-done{color:var(--muted);text-decoration:line-through}
 .check-list li.is-done::before{background:var(--brand);border-color:var(--brand)}
-.missing-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
+.missing-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px}
 .missing-row:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .missing-row .btn{flex:none;padding:7px 13px;min-height:38px}
+.missing-row .group{gap:2px}
 .next-step{background:var(--warn-tint);border-color:var(--line)}
 .next-step h3{color:var(--ink)}
 
