@@ -256,6 +256,3 @@ button.refresh-btn,.topbar-actions button.refresh-btn{min-height:44px;padding:8p
 
 /* Owner-only build line (JS adds it inside the signed-in app only). */
 .owner-meta{font-size:9px;color:var(--muted);margin-top:20px;padding:0 4px 8px;text-align:left}
-
-/* Owner-only build line (JS adds it inside the signed-in app only). */
-.owner-meta{font-size:9px;color:var(--muted);margin-top:20px;padding:0 4px 8px;text-align:left}
