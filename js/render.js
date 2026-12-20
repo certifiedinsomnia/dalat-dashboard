@@ -33,8 +33,12 @@ const noteList = (notes) => (arr(notes).length
 const sectionHead = (title, id = "") => `
   <div class="section-head"${id ? ` id="${esc(id)}"` : ""}><h2>${esc(title)}</h2></div>`;
 const TAB_LABELS = { flights: "Flights", stay: "Stay", wedding: "Wedding", explore: "Explore", packing: "Packing" };
-const jumpBtn = (tab, anchor = "", label = "") => TAB_LABELS[tab]
-  ? `<button class="btn btn-ghost" type="button" data-goto="${tab}"${anchor ? ` data-anchor="${esc(anchor)}"` : ""}>${esc(label || TAB_LABELS[tab])}</button>` : "";
+// Home jump rows are whole-row buttons (Duy's rule, 18/12/2026: a box that
+// looks tappable is tappable across its whole area), not a small button
+// parked at the right edge of a dead row. The "Open ›" is a visual
+// affordance inside the button, never a separate target.
+const rowNav = (tab, anchor, inner, cls = "") => TAB_LABELS[tab]
+  ? `<button class="row-nav${cls ? ` ${cls}` : ""}" type="button" data-goto="${tab}"${anchor ? ` data-anchor="${esc(anchor)}"` : ""}>${inner}<span class="row-open" aria-hidden="true">Open ›</span></button>` : "";
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const emptyCard = (message) => `<div class="empty"><p>${esc(message)}</p></div>`;
 const kv = (rows) => {
@@ -185,11 +189,13 @@ export function renderHome(data, now = new Date()) {
     </article>` : ""}
     ${sectionHead("Still missing")}
     ${missing.length ? `<article class="card">
-      ${missing.map((item, i) => { const m = obj(item); return `<div class="missing-row">
+      ${missing.map((item, i) => { const m = obj(item); const tab = text(m.tab); return `<div class="missing-item${i === 0 ? " is-first" : ""}">
+        ${TAB_LABELS[tab]
+          ? rowNav(tab, anchorFor(m), `<span class="fold-title grow">${esc(m.label)}</span>`)
+          : `<div class="fold-static"><h3 class="grow">${esc(m.label)}</h3></div>`}
         ${text(m.note)
-          ? `<details class="fold grow" data-key="missing-${i}"><summary><span class="fold-main"><span class="fold-title">${esc(m.label)}</span></span></summary><p class="note fold-body">${esc(m.note)}</p></details>`
-          : `<h3 class="grow">${esc(m.label)}</h3>`}
-        ${jumpBtn(text(m.tab), anchorFor(m))}
+          ? `<details class="fold note-fold" data-key="missing-${i}"><summary><span class="note">Note</span></summary><p class="note fold-body">${esc(m.note)}</p></details>`
+          : ""}
       </div>`; }).join("")}
     </article>` : emptyCard("Nothing flagged as missing. As plans land, tell Muse and this list shrinks.")}
     ${sectionHead("Planning milestones")}
@@ -203,10 +209,9 @@ export function renderHome(data, now = new Date()) {
     </article>` : emptyCard("No milestones yet.")}
     ${sectionHead("Trip sections")}
     <article class="card">
-      ${sections.map(([tab, status, anchor]) => `<div class="missing-row">
-        <div class="group grow"><h3>${esc(TAB_LABELS[tab])}</h3><p class="note">${esc(status)}</p></div>
-        ${jumpBtn(tab, anchor, "Open")}
-      </div>`).join("")}
+      ${sections.map(([tab, status, anchor], ri) => rowNav(tab, anchor,
+        `<span class="group grow"><span class="row-title">${esc(TAB_LABELS[tab])}</span><span class="note">${esc(status)}</span></span>`,
+        `missing-row${ri === 0 ? " is-first" : ""}`)).join("")}
     </article>
     ${text(d.updatedLabel) ? `<p class="note mt6-10">${esc(d.updatedLabel)}</p>` : ""}`;
 }
