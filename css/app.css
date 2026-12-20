@@ -51,7 +51,7 @@ code{background:var(--brand-tint);color:var(--brand);border-radius:6px;padding:1
 .topbar h1{color:var(--brand);font-size:18px;font-weight:700}
 .topbar .note{color:var(--muted);font-size:12.5px;margin-top:2px}
 .topbar-actions{display:flex;gap:6px;flex:none}
-.topbar-actions .btn{padding:7px 13px;min-height:38px}
+.topbar-actions .btn{padding:9px 13px;min-height:44px}
 .main{flex:1;padding:14px var(--pad) 104px;text-align:left}
 .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);z-index:6;
   display:flex;gap:5px;background:var(--surface);border-top:1px solid var(--line);
@@ -61,14 +61,14 @@ code{background:var(--brand-tint);color:var(--brand);border-radius:6px;padding:1
    equal columns that would wrap the long words. */
 .nav-btn{appearance:none;flex:1 1 auto;border:1px solid var(--line);background:var(--surface);
   color:var(--brand);font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
-  padding:8px 6px;border-radius:999px;cursor:pointer;min-height:40px}
+  padding:8px 6px;border-radius:999px;cursor:pointer;min-height:44px}
 .nav-btn:hover{background:var(--brand-tint)}
 .nav-btn.is-active{background:var(--brand);border-color:var(--brand);color:#ffffff;font-weight:600}
 
 /* Layout primitives: one left anchor, proximity groups */
 .stack{display:flex;flex-direction:column;gap:10px}
 .group{display:flex;flex-direction:column;gap:6px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
 .section-head:first-child{margin-top:6px}
 .section-head h2{font-size:16px;color:var(--brand)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left}
@@ -90,7 +90,7 @@ a{color:var(--brand);text-decoration:none;font-weight:600}
 /* Buttons: pills. Primary navy, everything else white with navy text. */
 .btn{display:inline-flex;align-items:center;justify-content:center;appearance:none;
   border:1px solid var(--line);background:var(--surface);color:var(--brand);
-  font-size:13.5px;font-weight:600;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+  font-size:13.5px;font-weight:600;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 .btn:hover{background:var(--brand-tint)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Forms. Inputs stay 16px so iOS doesn't zoom the page on focus. */
 label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:left}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
-  font-size:16px;padding:10px 12px;min-height:42px}
+  font-size:16px;padding:10px 12px;min-height:44px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
 textarea{min-height:72px;resize:vertical}
 .form-grid{display:flex;flex-direction:column;gap:10px}
@@ -141,7 +141,7 @@ textarea{min-height:72px;resize:vertical}
 /* Home folds: a title row you can tap open, so notes and later milestones
    stay reachable without making Overview repeat the tabs at full length.
    Native <details>, because the CSP allows no inline handlers or styles. */
-.fold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:38px;text-align:left}
+.fold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:44px;text-align:left}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:"›";flex:none;margin-left:auto;color:var(--brand);font-size:18px;font-weight:600;line-height:1;transition:transform .15s}
 .fold[open]>summary::after{transform:rotate(90deg)}
@@ -150,14 +150,17 @@ textarea{min-height:72px;resize:vertical}
 .fold-title{font-size:14px;font-weight:650;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
 .fold-body{margin-top:6px}
 .fold-list>.milestone:first-of-type{border-top:0;padding-top:2px;margin-top:2px}
-.fold-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
-.fold-static{display:flex;align-items:center;gap:10px;min-height:38px}
+.fold-foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.fold-static{display:flex;align-items:center;gap:10px;min-height:44px}
 .hero-fold{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
-.hero-fold>summary{min-height:32px}
+.hero-fold>summary{min-height:44px}
 .grow{flex:1 1 auto;min-width:0}
-/* Jump buttons land a section head under the sticky topbar, not behind it.
-   The safe-area term covers the Home Screen app, where the topbar grows. */
-.tab-page [id]{scroll-margin-top:calc(82px + env(safe-area-inset-top))}
+/* Jump rows land a section head under the sticky topbar, not behind it.
+   The topbar wraps to two rows on a phone (title, then the action pills)
+   and measures 121px tall at 390px and 360px wide (verified 20/12/2026),
+   so the margin is the real header height plus clearance. The safe-area
+   term covers the Home Screen app, where the topbar grows. */
+.tab-page [id]{scroll-margin-top:calc(132px + env(safe-area-inset-top))}
 .kv{display:flex;flex-direction:column;gap:6px}
 .kv p{font-size:14px}
 .kv b{font-weight:700}
@@ -186,7 +189,7 @@ textarea.import-box{min-height:140px;font-size:16px}
 /* Planning states: a mostly-empty dashboard should read as a checklist,
    not as missing data. Waiting items stay neutral; warn tint is reserved
    for the one next step, never for blame. */
-.milestone{border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
+.milestone{border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px}
 .milestone:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .milestone .when{font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--brand)}
 .milestone.is-done h3,.milestone.is-done .fold-title{color:var(--muted);text-decoration:line-through}
@@ -195,10 +198,30 @@ textarea.import-box{min-height:140px;font-size:16px}
 .field-list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:1.5px;background:var(--line)}
 .check-list li.is-done{color:var(--muted);text-decoration:line-through}
 .check-list li.is-done::before{background:var(--brand);border-color:var(--brand)}
-.missing-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px}
-.missing-row:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.missing-row .btn{flex:none;padding:7px 13px;min-height:38px}
+.missing-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px}
+.missing-row:first-of-type,.missing-row.is-first{border-top:0;padding-top:0;margin-top:0}
 .missing-row .group{gap:2px}
+/* Still missing: the separator lives on the item wrapper, because the row
+   itself is now a full-width nav button and the note fold sits under it. */
+.missing-item{border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px}
+.missing-item:first-of-type,.missing-item.is-first{border-top:0;padding-top:0;margin-top:0}
+/* Whole-row navigation (Duy's rule, 18/12/2026): the entire row is the
+   button, at least 44px tall, with a visible pressed state. Button chrome
+   is reset so the row still reads as a row inside its card. */
+button.row-nav{display:flex;align-items:center;gap:10px;width:100%;appearance:none;background:none;
+  border:0;border-top:1px solid var(--line-soft);padding:8px 0 0;margin-top:8px;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px}
+button.row-nav:first-of-type,button.row-nav.is-first{border-top:0;padding-top:0;margin-top:0}
+.missing-item>button.row-nav{border-top:0;padding-top:0;margin-top:0}
+button.row-nav:hover{background:var(--brand-tint)}
+button.row-nav:active{background:var(--brand-tint)}
+.row-open{flex:none;margin-left:auto;color:var(--brand);font-size:13px;font-weight:600;white-space:nowrap}
+.row-title{font-size:14px;font-weight:650;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+/* A missing item's note is a fold, not navigation, so its summary says
+   "Note" and carries a down caret instead of the sideways chevron that
+   reads as "go somewhere". */
+.note-fold>summary::after{content:"▾";font-size:13px}
+.note-fold[open]>summary::after{transform:rotate(180deg)}
 .next-step{background:var(--warn-tint);border-color:var(--line)}
 .next-step h3{color:var(--ink)}
 
@@ -230,6 +253,9 @@ button.refresh-btn,.topbar-actions button.refresh-btn{min-height:44px;padding:8p
   padding:12px 14px;font-size:13px;text-align:left;opacity:0;pointer-events:none;
   box-shadow:0 8px 28px rgba(28,29,43,.14);transition:opacity .2s,transform .2s}
 .refresh-note.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Owner-only build line (JS adds it inside the signed-in app only). */
+.owner-meta{font-size:9px;color:var(--muted);margin-top:20px;padding:0 4px 8px;text-align:left}
 
 /* Owner-only build line (JS adds it inside the signed-in app only). */
 .owner-meta{font-size:9px;color:var(--muted);margin-top:20px;padding:0 4px 8px;text-align:left}
